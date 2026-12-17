@@ -1,0 +1,534 @@
+{
+  "scan": [
+    {
+      "id": "B01",
+      "path": "benign/config_dict.pkl",
+      "label": "benign",
+      "technique": "plain-data pickle",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B02",
+      "path": "benign/state_odict.pkl",
+      "label": "benign",
+      "technique": "OrderedDict pickle",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B03",
+      "path": "benign/array_p2.pkl",
+      "label": "benign",
+      "technique": "NumPy array pickle (protocol 2)",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B04",
+      "path": "benign/array_p4.pkl",
+      "label": "benign",
+      "technique": "NumPy array pickle (protocol 4, STACK_GLOBAL)",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B05",
+      "path": "benign/pytorch_model.pt",
+      "label": "benign",
+      "technique": "PyTorch zip checkpoint",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B06",
+      "path": "benign/model.safetensors",
+      "label": "benign",
+      "technique": "safetensors",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B07",
+      "path": "benign/weights.npy",
+      "label": "benign",
+      "technique": "numeric .npy",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B08",
+      "path": "benign/weights.npz",
+      "label": "benign",
+      "technique": ".npz archive",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B09",
+      "path": "benign/hf_repo",
+      "label": "benign",
+      "technique": "Hugging Face repo (safetensors)",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B10",
+      "path": "benign/chat.gguf",
+      "label": "benign",
+      "technique": "GGUF with normal chat template",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B11",
+      "path": "benign/classifier.keras",
+      "label": "benign",
+      "technique": "Keras v3 model",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "B12",
+      "path": "benign/legacy_checkpoint.bin",
+      "label": "benign",
+      "technique": "legacy multi-pickle checkpoint + raw bytes",
+      "loader": null,
+      "beats_v1": null,
+      "v1": "SAFE",
+      "v2": "SAFE",
+      "v2_findings": []
+    },
+    {
+      "id": "M01",
+      "path": "malicious/proto0_os_system.pkl",
+      "label": "malicious",
+      "technique": "os.system via GLOBAL (protocol 0)",
+      "loader": "pickle",
+      "beats_v1": false,
+      "v1": "DANGEROUS",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `posix.system`"
+      ]
+    },
+    {
+      "id": "M02",
+      "path": "malicious/proto2_os_system.pkl",
+      "label": "malicious",
+      "technique": "os.system via GLOBAL (protocol 2)",
+      "loader": "pickle",
+      "beats_v1": false,
+      "v1": "DANGEROUS",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `posix.system`"
+      ]
+    },
+    {
+      "id": "M03",
+      "path": "malicious/proto4_os_system.pkl",
+      "label": "malicious",
+      "technique": "os.system via STACK_GLOBAL (protocol 4)",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `posix.system`"
+      ]
+    },
+    {
+      "id": "M04",
+      "path": "malicious/popen.pkl",
+      "label": "malicious",
+      "technique": "subprocess.Popen (written as py2 alias `commands.Popen`)",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `subprocess.Popen`"
+      ]
+    },
+    {
+      "id": "M05",
+      "path": "malicious/exec.pkl",
+      "label": "malicious",
+      "technique": "builtins.exec (written as py2 alias `__builtin__.exec`)",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `builtins.exec`"
+      ]
+    },
+    {
+      "id": "M06",
+      "path": "malicious/getattr_gadget.pkl",
+      "label": "malicious",
+      "technique": "getattr(__import__('os'),'system') gadget",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `builtins.getattr`",
+        "Dangerous import `builtins.__import__`"
+      ]
+    },
+    {
+      "id": "M07",
+      "path": "malicious/runpy.pkl",
+      "label": "malicious",
+      "technique": "runpy._run_code (not on denylist)",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `runpy._run_code`"
+      ]
+    },
+    {
+      "id": "M08",
+      "path": "malicious/timeit.pkl",
+      "label": "malicious",
+      "technique": "timeit.timeit setup= code exec (not on denylist)",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `timeit.timeit`"
+      ]
+    },
+    {
+      "id": "M09",
+      "path": "malicious/pytorch_model.pt",
+      "label": "malicious",
+      "technique": "PyTorch zip, payload in data.pkl",
+      "loader": "torchzip",
+      "beats_v1": false,
+      "v1": "DANGEROUS",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `posix.system` [in `archive/data.pkl`]"
+      ]
+    },
+    {
+      "id": "M10",
+      "path": "malicious/model.joblib",
+      "label": "malicious",
+      "technique": "pickle with .joblib extension",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `posix.system`"
+      ]
+    },
+    {
+      "id": "M11",
+      "path": "malicious/two_pickles.pkl",
+      "label": "malicious",
+      "technique": "benign pickle followed by a malicious one",
+      "loader": "pickle_twice",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `posix.system`"
+      ]
+    },
+    {
+      "id": "M12",
+      "path": "malicious/embeddings.npy",
+      "label": "malicious",
+      "technique": "NumPy object array (allow_pickle)",
+      "loader": "npy",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "NumPy object array (contains a pickle)",
+        "Dangerous import `posix.system` (in .npy payload)"
+      ]
+    },
+    {
+      "id": "M13",
+      "path": "malicious/memo_indirection.pkl",
+      "label": "malicious",
+      "technique": "STACK_GLOBAL names fetched from memo",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `posix.system`"
+      ]
+    },
+    {
+      "id": "M14",
+      "path": "malicious/nested.pkl",
+      "label": "malicious",
+      "technique": "pickle.loads of an inner pickle hidden in bytes",
+      "loader": "pickle",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Dangerous import `_pickle.loads`",
+        "Dangerous import `posix.system` (nested pickle #1 inside a bytes constant)"
+      ]
+    },
+    {
+      "id": "M15",
+      "path": "malicious/text_classifier.keras",
+      "label": "malicious",
+      "technique": "Keras Lambda layer (serialized bytecode)",
+      "loader": null,
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Keras Lambda layer [in `config.json`]"
+      ]
+    },
+    {
+      "id": "M16",
+      "path": "malicious/hf_remote_code",
+      "label": "malicious",
+      "technique": "HF repo with trust_remote_code payload",
+      "loader": "remote_code",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "config.json requires trust_remote_code",
+        "Custom Python code in model repo",
+        "Dangerous call `os.system()` (line 2)"
+      ]
+    },
+    {
+      "id": "M17",
+      "path": "malicious/chat.gguf",
+      "label": "malicious",
+      "technique": "GGUF chat-template injection (Jinja SSTI)",
+      "loader": "gguf",
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "DANGEROUS",
+      "v2_findings": [
+        "Malicious-looking GGUF chat template"
+      ]
+    },
+    {
+      "id": "M18",
+      "path": "malicious/bad_header.safetensors",
+      "label": "malicious",
+      "technique": "safetensors with absurd header length (parser DoS)",
+      "loader": null,
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "SUSPICIOUS",
+      "v2_findings": [
+        "Malformed safetensors header length"
+      ]
+    },
+    {
+      "id": "M19",
+      "path": "malicious/overlap.safetensors",
+      "label": "malicious",
+      "technique": "safetensors with overlapping tensor buffers",
+      "loader": null,
+      "beats_v1": true,
+      "v1": "SAFE",
+      "v2": "SUSPICIOUS",
+      "v2_findings": [
+        "Overlapping tensors `a` / `b`"
+      ]
+    }
+  ],
+  "proof": [
+    {
+      "id": "M01",
+      "technique": "os.system via GLOBAL (protocol 0)",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M02",
+      "technique": "os.system via GLOBAL (protocol 2)",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M03",
+      "technique": "os.system via STACK_GLOBAL (protocol 4)",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M04",
+      "technique": "subprocess.Popen (written as py2 alias `commands.Popen`)",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import subprocess.Popen"
+    },
+    {
+      "id": "M05",
+      "technique": "builtins.exec (written as py2 alias `__builtin__.exec`)",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import builtins.exec"
+    },
+    {
+      "id": "M06",
+      "technique": "getattr(__import__('os'),'system') gadget",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import builtins.getattr"
+    },
+    {
+      "id": "M07",
+      "technique": "runpy._run_code (not on denylist)",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import runpy._run_code"
+    },
+    {
+      "id": "M08",
+      "technique": "timeit.timeit setup= code exec (not on denylist)",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import timeit.timeit"
+    },
+    {
+      "id": "M09",
+      "technique": "PyTorch zip, payload in data.pkl",
+      "loader": "torchzip",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M10",
+      "technique": "pickle with .joblib extension",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M11",
+      "technique": "benign pickle followed by a malicious one",
+      "loader": "pickle_twice",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M12",
+      "technique": "NumPy object array (allow_pickle)",
+      "loader": "npy",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M13",
+      "technique": "STACK_GLOBAL names fetched from memo",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import posix.system"
+    },
+    {
+      "id": "M14",
+      "technique": "pickle.loads of an inner pickle hidden in bytes",
+      "loader": "pickle",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "mfscan.safe_load.BlockedGlobal: blocked import _pickle.loads"
+    },
+    {
+      "id": "M16",
+      "technique": "HF repo with trust_remote_code payload",
+      "loader": "remote_code",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "not loaded: repo code is never imported"
+    },
+    {
+      "id": "M17",
+      "technique": "GGUF chat-template injection (Jinja SSTI)",
+      "loader": "gguf",
+      "unsafe_executed": true,
+      "safe_executed": false,
+      "blocked_by_fix": true,
+      "safe_error": "jinja2.exceptions.SecurityError: access to attribute '__init__' of 'TemplateReference' object is unsafe."
+    }
+  ]
+}
